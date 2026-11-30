@@ -1,0 +1,19 @@
+{
+  "name": "نُسق — محوّل اتجاه النص وتنسيق Markdown",
+  "short_name": "نُسق",
+  "description": "محوّل اتجاه النص LTR/RTL مع معاينة Markdown للنصوص المختلطة عربي/إنجليزي.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#0c6e5f",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

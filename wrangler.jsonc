@@ -1,0 +1,19 @@
+/**
+ * Cloudflare Workers static assets for nusq.
+ * Same pattern as dr-makram — Cloudflare UI: Deploy `npx wrangler deploy`
+ * (no build step; site is plain HTML/CSS/JS)
+ */
+{
+  "name": "nusq",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./",
+    // Keep /index.html routes canonical without a trailing slash.
+    "html_handling": "drop-trailing-slash",
+    // Single-page tool: unknown paths fall back to index.html
+    "not_found_handling": "single-page-application",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

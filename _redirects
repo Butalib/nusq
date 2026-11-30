@@ -1,0 +1,12 @@
+# Cloudflare Pages redirects
+# https://developers.cloudflare.com/pages/configuration/redirects/
+
+# Force HTTPS is handled by Cloudflare; keep pretty root
+/index.html  /  301
+
+# Optional: map old/marketing paths to home
+/home        /  301
+/app         /  301
+/converter   /  301
+/rtl         /  301
+/ltr         /  301
