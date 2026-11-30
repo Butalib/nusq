@@ -927,7 +927,7 @@ textarea {
   bottom: 1.25rem;
   transform: translateX(-50%) translateY(120%);
   background: var(--ink);
-  color: #f4f8f6;
+  color: var(--paper);
   padding: 0.7rem 1.1rem;
   border-radius: 999px;
   font-size: 0.9rem;
