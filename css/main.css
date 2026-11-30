@@ -123,52 +123,79 @@ textarea {
 }
 
 .header-actions {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .lang-toggle,
 .theme-toggle {
+  box-sizing: border-box;
   border: 1px solid var(--line-strong);
   background: var(--panel);
   color: var(--accent-deep);
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
-  min-width: 3.1rem;
-  min-height: 2.35rem;
-  padding: 0.4rem 0.75rem;
+  height: 2.4rem;
   border-radius: 999px;
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(12, 110, 95, 0.1);
-  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
+}
+
+.lang-toggle {
+  min-width: 3.15rem;
+  padding: 0 0.85rem;
 }
 
 .theme-toggle {
-  min-width: 2.55rem;
-  padding: 0.4rem;
+  width: 2.4rem;
+  min-width: 2.4rem;
+  padding: 0;
 }
 
-.theme-toggle svg {
-  width: 1.05rem;
-  height: 1.05rem;
+.theme-toggle-icon {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle-icon svg {
+  grid-area: 1 / 1;
+  width: 1.15rem;
+  height: 1.15rem;
   display: block;
 }
 
 .theme-toggle .icon-sun {
-  display: none;
+  opacity: 0;
+  transform: scale(0.7) rotate(-20deg);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.theme-toggle .icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
 html[data-theme="dark"] .theme-toggle .icon-moon {
-  display: none;
+  opacity: 0;
+  transform: scale(0.7) rotate(20deg);
 }
 
 html[data-theme="dark"] .theme-toggle .icon-sun {
-  display: block;
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
 .lang-toggle:hover,
@@ -180,6 +207,12 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
 .lang-toggle:active,
 .theme-toggle:active {
   transform: translateY(1px);
+}
+
+.theme-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 2px 10px rgba(20, 34, 31, 0.12);
 }
 
 .brand {
@@ -1030,25 +1063,39 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   align-items: flex-end;
   justify-content: center;
   padding: 0.85rem;
-  background: rgba(10, 16, 14, 0.45);
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s var(--ease);
+  transition: opacity 0.2s var(--ease), visibility 0.2s var(--ease);
 }
 
 .theme-sheet.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
+.theme-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: rgba(10, 16, 14, 0.48);
+  cursor: pointer;
+}
+
 .theme-sheet-panel {
-  width: min(100%, 24rem);
+  position: relative;
+  z-index: 1;
+  width: min(100%, 22rem);
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: 1.1rem;
   box-shadow: var(--shadow);
-  padding: 0.75rem;
-  transform: translateY(1rem);
+  padding: 0.85rem;
+  transform: translateY(1.1rem);
   transition: transform 0.22s var(--ease);
 }
 
@@ -1057,28 +1104,51 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
 }
 
 .theme-sheet-title {
-  margin: 0.15rem 0.55rem 0.65rem;
-  font-size: 0.82rem;
+  margin: 0.1rem 0.45rem 0.7rem;
+  font-size: 0.8rem;
   font-weight: 650;
   color: var(--muted);
+  letter-spacing: 0.01em;
 }
 
 .theme-sheet-actions {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .theme-sheet-btn {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
   border: 1px solid var(--line);
   background: var(--surface-muted);
   color: var(--ink);
-  border-radius: 0.75rem;
-  padding: 0.75rem 0.9rem;
+  border-radius: 0.85rem;
+  padding: 0.8rem 0.9rem;
   font-weight: 650;
   font-size: 0.95rem;
   cursor: pointer;
   text-align: start;
-  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.theme-sheet-btn-icon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.55rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--accent-deep);
+}
+
+.theme-sheet-check {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: transparent;
 }
 
 .theme-sheet-btn:hover {
@@ -1090,16 +1160,30 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-deep);
-  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.theme-sheet-btn.is-active .theme-sheet-btn-icon {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+}
+
+.theme-sheet-btn.is-active .theme-sheet-check {
+  background: var(--accent);
+}
+
+.theme-sheet-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
 }
 
 .theme-sheet-cancel {
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   border: 0;
   background: transparent;
   color: var(--muted);
   font-weight: 600;
-  padding: 0.7rem;
+  padding: 0.75rem;
   width: 100%;
   cursor: pointer;
   border-radius: 0.75rem;

@@ -24,6 +24,7 @@
     btnLang: $('btnLang'),
     btnTheme: $('btnTheme'),
     themeSheet: $('themeSheet'),
+    themeSheetBackdrop: $('themeSheetBackdrop'),
     themeSheetCancel: $('themeSheetCancel'),
     toast: $('toast'),
     statLtr: $('statLtr'),
@@ -67,30 +68,34 @@
   function syncThemeSheetActive() {
     if (!els.themeSheet) return;
     els.themeSheet.querySelectorAll('[data-theme-value]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.themeValue === state.theme);
+      const on = btn.dataset.themeValue === state.theme;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+  }
+
+  function isThemeSheetOpen() {
+    return Boolean(els.themeSheet?.classList.contains('is-open'));
   }
 
   function openThemeSheet() {
-    if (!els.themeSheet) return;
+    if (!els.themeSheet || isThemeSheetOpen()) return;
     syncThemeSheetActive();
-    els.themeSheet.hidden = false;
-    requestAnimationFrame(() => {
-      els.themeSheet.classList.add('is-open');
-    });
+    els.themeSheet.inert = false;
+    els.themeSheet.setAttribute('aria-hidden', 'false');
+    els.themeSheet.classList.add('is-open');
     els.btnTheme?.setAttribute('aria-expanded', 'true');
+    const active = els.themeSheet.querySelector('.theme-sheet-btn.is-active');
+    (active || els.themeSheet.querySelector('.theme-sheet-btn'))?.focus();
   }
 
   function closeThemeSheet() {
-    if (!els.themeSheet) return;
+    if (!els.themeSheet || !isThemeSheetOpen()) return;
     els.themeSheet.classList.remove('is-open');
+    els.themeSheet.setAttribute('aria-hidden', 'true');
+    els.themeSheet.inert = true;
     els.btnTheme?.setAttribute('aria-expanded', 'false');
-    const finish = () => {
-      els.themeSheet.hidden = true;
-      els.themeSheet.removeEventListener('transitionend', finish);
-    };
-    els.themeSheet.addEventListener('transitionend', finish);
-    setTimeout(finish, 250);
+    els.btnTheme?.focus();
   }
 
   function setTheme(pref) {
@@ -377,6 +382,10 @@
 
   function init() {
     restore();
+    if (els.themeSheet) {
+      els.themeSheet.inert = true;
+      els.themeSheet.setAttribute('aria-hidden', 'true');
+    }
     applyTheme();
     bindSystemThemeListener();
     I18n.setLocale(state.locale);
@@ -423,17 +432,15 @@
     els.btnLang.addEventListener('click', toggleLocale);
     els.btnTheme?.addEventListener('click', openThemeSheet);
     els.themeSheetCancel?.addEventListener('click', closeThemeSheet);
+    els.themeSheetBackdrop?.addEventListener('click', closeThemeSheet);
     els.themeSheet?.addEventListener('click', (e) => {
-      if (e.target === els.themeSheet) {
-        closeThemeSheet();
-        return;
-      }
       const btn = e.target.closest('[data-theme-value]');
       if (!btn || !els.themeSheet.contains(btn)) return;
       setTheme(btn.dataset.themeValue);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && els.themeSheet && !els.themeSheet.hidden) {
+      if (e.key === 'Escape' && isThemeSheetOpen()) {
+        e.preventDefault();
         closeThemeSheet();
       }
     });
