@@ -14,7 +14,7 @@ const I18n = (() => {
       ogImageAlt: 'نُسق — محوّل اتجاه النص وتنسيق Markdown',
       seoFeatureList:
         'تحويل LTR/RTL, اكتشاف تلقائي, علامات يونيكود, عزل المقاطع المختلطة, معاينة Markdown, نسخ وحفظ',
-      brandTag: 'اتجاه النص · تنسيق Markdown',
+      brandTag: 'اتجاه النص · التنسيق Markdown',
       headerNote: 'إصلاح خلط عربي/إنجليزي مع الإبقاء على تنسيق كما هو',
       langToggle: 'EN',
       langToggleTitle: 'Switch to English',
