@@ -13,7 +13,31 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow" />
   <meta name="theme-color" content="#0c6e5f" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var pref = 'system';
+        var raw = localStorage.getItem('nusq-direction-tool-v2');
+        if (raw) {
+          var data = JSON.parse(raw);
+          if (data && (data.theme === 'light' || data.theme === 'dark' || data.theme === 'system')) {
+            pref = data.theme;
+          }
+        }
+        var dark =
+          pref === 'dark' ||
+          (pref === 'system' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-pref', pref);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-theme-pref', 'system');
+      }
+    })();
+  </script>
   <meta name="application-name" content="نُسق" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="نُسق" />
@@ -142,10 +166,24 @@
         </div>
       </div>
       <div class="header-aside">
-        <button type="button" class="lang-toggle" id="btnLang" data-i18n="langToggle" data-i18n-title="langToggleTitle"
-          title="Switch to English" aria-label="Switch to English">
-          EN
-        </button>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="btnTheme" data-i18n-title="themeToggleTitle"
+            data-i18n-aria="themeToggleTitle" title="المظهر" aria-label="المظهر" aria-haspopup="dialog">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button type="button" class="lang-toggle" id="btnLang" data-i18n="langToggle" data-i18n-title="langToggleTitle"
+            title="Switch to English" aria-label="Switch to English">
+            EN
+          </button>
+        </div>
         <p class="header-note" data-i18n="headerNote">
           إصلاح خلط عربي/إنجليزي مع الإبقاء على تنسيق كما هو
         </p>
@@ -396,6 +434,26 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="theme-sheet" id="themeSheet" hidden>
+    <div class="theme-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="themeSheetTitle">
+      <p class="theme-sheet-title" id="themeSheetTitle" data-i18n="themeSheetTitle">المظهر</p>
+      <div class="theme-sheet-actions">
+        <button type="button" class="theme-sheet-btn" data-theme-value="system" data-i18n="themeSystem">
+          تلقائي مع الجهاز
+        </button>
+        <button type="button" class="theme-sheet-btn" data-theme-value="light" data-i18n="themeLight">
+          فاتح
+        </button>
+        <button type="button" class="theme-sheet-btn" data-theme-value="dark" data-i18n="themeDark">
+          داكن
+        </button>
+      </div>
+      <button type="button" class="theme-sheet-cancel" id="themeSheetCancel" data-i18n="themeCancel">
+        إلغاء
+      </button>
+    </div>
+  </div>
 
   <script src="js/i18n.js"></script>
   <script src="js/seo.js"></script>

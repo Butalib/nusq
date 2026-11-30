@@ -180,8 +180,12 @@ const Seo = (() => {
     setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     setMeta('name', 'googlebot', 'index, follow');
     setMeta('name', 'author', locale === 'en' ? 'nusq' : 'نُسق');
-    setMeta('name', 'theme-color', '#0c6e5f');
-    setMeta('name', 'color-scheme', 'light');
+    const resolvedTheme =
+      document.documentElement.getAttribute('data-theme') === 'dark'
+        ? 'dark'
+        : 'light';
+    setMeta('name', 'theme-color', resolvedTheme === 'dark' ? '#121a18' : '#0c6e5f');
+    setMeta('name', 'color-scheme', 'light dark');
     setMeta('name', 'application-name', locale === 'en' ? 'nusq' : 'نُسق');
     setMeta('name', 'apple-mobile-web-app-title', locale === 'en' ? 'nusq' : 'نُسق');
     setMeta('name', 'format-detection', 'telephone=no');
