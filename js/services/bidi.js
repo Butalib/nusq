@@ -193,4 +193,4 @@ const Bidi = (() => {
   };
 })();
 
-window.Bidi = Bidi;
+export { Bidi };

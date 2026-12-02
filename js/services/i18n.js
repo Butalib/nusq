@@ -28,6 +28,8 @@ const I18n = (() => {
       marksLabel: 'علامات يونيكود',
       perLine: 'تطبيق العلامات لكل سطر',
       isolateMixed: 'عزل المقاطع المختلطة (إصلاح التلخبط)',
+      softFormat: 'تنسيق تلقائي للنص العادي',
+      softFormatTitle: 'يعمل فقط على النص العادي بدون Markdown',
       inputTitle: 'النص الأصلي',
       clear: 'مسح',
       clearTitle: 'مسح',
@@ -42,11 +44,18 @@ const I18n = (() => {
       statChars: 'الحروف:',
       swap: 'نقل للناتج ← إدخال',
       save: 'حفظ',
+      formatSelectAria: 'صيغة الحفظ',
+      exportTxt: 'نص (.txt)',
+      exportMd: 'Markdown (.md)',
+      exportPdf: 'PDF (.pdf)',
+      exportDocx: 'Word (.docx)',
+      toastExportFailed: 'تعذّر التصدير. حاول مرة أخرى.',
       copy: 'نسخ',
       footer:
         'يحافظ على ترتيب النص، يعزل الكود والروابط داخل السياق العربي، ويعرض Markdown كما يكتبه.',
       footerRights: 'جميع الحقوق محفوظة',
       footerDeveloped: 'تم التطوير بواسطة',
+      backToTop: 'للأعلى',
       toastCleared: 'تم المسح',
       toastCopied: 'تم النسخ',
       toastSaved: 'تم الحفظ',
@@ -112,6 +121,8 @@ const I18n = (() => {
       marksLabel: 'Unicode marks',
       perLine: 'Apply marks per line',
       isolateMixed: 'Isolate mixed runs (fix jumble)',
+      softFormat: 'Auto-format plain text',
+      softFormatTitle: 'Only applies to plain text without Markdown',
       inputTitle: 'Input text',
       clear: 'Clear',
       clearTitle: 'Clear',
@@ -126,11 +137,18 @@ const I18n = (() => {
       statChars: 'Characters:',
       swap: 'Move output → input',
       save: 'Save',
+      formatSelectAria: 'Save format',
+      exportTxt: 'Text (.txt)',
+      exportMd: 'Markdown (.md)',
+      exportPdf: 'PDF (.pdf)',
+      exportDocx: 'Word (.docx)',
+      toastExportFailed: 'Export failed. Please try again.',
       copy: 'Copy',
       footer:
         'Keeps text order, isolates code and links inside Arabic context, and renders Markdown the way agents write it.',
       footerRights: 'All rights reserved',
       footerDeveloped: 'Developed by',
+      backToTop: 'Back to top',
       toastCleared: 'Cleared',
       toastCopied: 'Copied',
       toastSaved: 'Saved',
@@ -225,10 +243,9 @@ const I18n = (() => {
       el.setAttribute('aria-label', t(key));
     });
 
-    if (typeof Seo !== 'undefined') Seo.sync();
   }
 
   return { t, getLocale, setLocale, apply, dictionaries };
 })();
 
-window.I18n = I18n;
+export { I18n };

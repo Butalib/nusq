@@ -82,7 +82,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=theme-5" />
+  <link rel="stylesheet" href="css/main.css?v=soft-7" />
 
   <script type="application/ld+json" id="seo-jsonld">
   {
@@ -221,6 +221,11 @@
           <input type="checkbox" id="isolateMixed" checked />
           <span data-i18n="isolateMixed">عزل المقاطع المختلطة (إصلاح التلخبط)</span>
         </label>
+        <label class="check" data-i18n-title="softFormatTitle"
+          title="يعمل فقط على النص العادي بدون Markdown">
+          <input type="checkbox" id="softFormat" checked />
+          <span data-i18n="softFormat">تنسيق تلقائي للنص العادي</span>
+        </label>
       </div>
     </section>
 
@@ -256,7 +261,16 @@
         </div>
 
         <div id="previewPanel" class="preview-wrap" role="tabpanel">
-          <article id="formattedPreview" class="md-preview" aria-live="polite"></article>
+          <article
+            id="formattedPreview"
+            class="md-preview"
+            contenteditable="true"
+            role="textbox"
+            aria-multiline="true"
+            spellcheck="false"
+            data-i18n-aria="viewPreview"
+            aria-label="معاينة منسّقة"
+          ></article>
         </div>
 
         <div id="rawPanel" class="raw-wrap" role="tabpanel" hidden>
@@ -273,9 +287,38 @@
             <span class="dir-badge" id="outputDirBadge">RTL</span>
           </div>
           <div class="actions">
-            <button type="button" class="btn btn-ghost" id="btnSwap" data-i18n="swap">
+            <button type="button" class="btn btn-secondary" id="btnSwap" data-i18n="swap">
               نقل للناتج ← إدخال
             </button>
+            <div class="format-picker" id="formatPicker">
+              <button
+                type="button"
+                class="btn btn-secondary format-picker__trigger"
+                id="btnFormat"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="formatMenu"
+                data-i18n-aria="formatSelectAria"
+                aria-label="صيغة الحفظ"
+              >
+                <span class="format-picker__value" id="formatLabel">md</span>
+                <svg class="format-picker__caret" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                  stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="format-picker__panel" id="formatMenu" role="listbox" hidden>
+                <button type="button" class="format-picker__item" role="option" data-format="md"
+                  aria-selected="true" data-i18n="exportMd">Markdown (.md)</button>
+                <button type="button" class="format-picker__item" role="option" data-format="txt"
+                  aria-selected="false" data-i18n="exportTxt">نص (.txt)</button>
+                <button type="button" class="format-picker__item" role="option" data-format="pdf"
+                  aria-selected="false" data-i18n="exportPdf">PDF (.pdf)</button>
+                <button type="button" class="format-picker__item" role="option" data-format="docx"
+                  aria-selected="false" data-i18n="exportDocx">Word (.docx)</button>
+              </div>
+            </div>
             <button type="button" class="btn btn-secondary" id="btnSave" data-i18n="save">حفظ</button>
             <button type="button" class="btn btn-primary" id="btnCopy" data-i18n="copy">نسخ</button>
           </div>
@@ -428,13 +471,17 @@
     </footer>
   </div>
 
+  <button type="button" class="back-top" id="btnBackTop" hidden data-i18n-title="backToTop"
+    data-i18n-aria="backToTop" title="للأعلى" aria-label="للأعلى">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/i18n.js?v=theme-4"></script>
-  <script src="js/seo.js?v=theme-4"></script>
-  <script src="js/bidi.js?v=theme-4"></script>
-  <script src="js/markdown.js?v=theme-4"></script>
-  <script src="js/app.js?v=theme-4"></script>
+  <script type="module" src="js/app.js?v=soft-8"></script>
 </body>
 
 </html>

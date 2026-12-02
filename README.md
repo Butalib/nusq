@@ -50,11 +50,15 @@ nusq/
 ├── index.html          # App + SEO
 ├── css/main.css
 ├── js/
-│   ├── app.js          # UI wiring
-│   ├── bidi.js         # Direction + Unicode marks
-│   ├── markdown.js     # Formatted preview
-│   ├── i18n.js         # AR / EN UI
-│   └── seo.js          # Meta / JSON-LD sync
+│   ├── app.js              # UI entry (ES module)
+│   └── services/
+│       ├── index.js        # Barrel exports
+│       ├── bidi.js         # Direction + Unicode marks
+│       ├── plaintext.js    # Soft plain-text formatting
+│       ├── markdown.js     # Formatted preview
+│       ├── i18n.js         # AR / EN UI
+│       ├── seo.js          # Meta / JSON-LD sync
+│       └── export.js       # txt / md / pdf / docx export
 ├── assets/
 │   ├── favicon.svg
 │   └── og-image.jpg
@@ -96,7 +100,7 @@ Update the domain in:
 - `index.html` (canonical / Open Graph)
 - `robots.txt`
 - `sitemap.xml`
-- `js/seo.js` → `SITE_ORIGIN`
+- `js/services/seo.js` → `SITE_ORIGIN`
 
 ---
 

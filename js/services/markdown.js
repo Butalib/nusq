@@ -3,6 +3,9 @@
  * Covers typical AI-agent output: headings, bold, lists, fences, tables, links.
  */
 
+import { Bidi } from './bidi.js';
+import { I18n } from './i18n.js';
+
 const Markdown = (() => {
   function escapeHtml(s) {
     return String(s)
@@ -116,11 +119,7 @@ const Markdown = (() => {
   function render(source, baseDir = 'auto') {
     const text = String(source ?? '').replace(/\r\n?/g, '\n');
     if (!text.trim()) {
-      const empty =
-        typeof I18n !== 'undefined'
-          ? I18n.t('previewEmpty')
-          : 'المعاينة المنسّقة ستظهر هنا…';
-      return `<p class="md-empty">${empty}</p>`;
+      return `<p class="md-empty">${I18n.t('previewEmpty')}</p>`;
     }
 
     const lines = text.split('\n');
@@ -291,4 +290,4 @@ const Markdown = (() => {
   return { render, escapeHtml };
 })();
 
-window.Markdown = Markdown;
+export { Markdown };

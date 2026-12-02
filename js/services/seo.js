@@ -3,6 +3,8 @@
  * Update SITE_ORIGIN after you deploy to your real domain.
  */
 
+import { I18n } from './i18n.js';
+
 const Seo = (() => {
   const SITE_ORIGIN = 'https://nusq.app';
 
@@ -220,4 +222,4 @@ const Seo = (() => {
   return { SITE_ORIGIN, origin, abs, sync };
 })();
 
-window.Seo = Seo;
+export { Seo };
