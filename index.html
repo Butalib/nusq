@@ -82,7 +82,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=split-2" />
+  <link rel="stylesheet" href="css/main.css?v=pair-1" />
 
   <script type="application/ld+json" id="seo-jsonld">
   {
@@ -241,8 +241,11 @@
             </svg>
           </button>
         </div>
-        <textarea id="inputText" class="editor" spellcheck="false" data-i18n-placeholder="inputPlaceholder"
-          placeholder="الصق هنا نص أو أي نص مختلط عربي/إنجليزي…"></textarea>
+        <div class="editor-shell">
+          <div class="editor-mirror" id="inputMirror" aria-hidden="true"></div>
+          <textarea id="inputText" class="editor" spellcheck="false" data-i18n-placeholder="inputPlaceholder"
+            placeholder="الصق هنا نص أو أي نص مختلط عربي/إنجليزي…"></textarea>
+        </div>
       </section>
 
       <div
@@ -289,7 +292,10 @@
         </div>
 
         <div id="rawPanel" class="raw-wrap" role="tabpanel" hidden>
-          <textarea id="outputText" class="editor editor-out" spellcheck="false" readonly></textarea>
+          <div class="editor-shell editor-shell-out">
+            <div class="editor-mirror editor-mirror-out" id="outputMirror" aria-hidden="true"></div>
+            <textarea id="outputText" class="editor editor-out" spellcheck="false" readonly></textarea>
+          </div>
         </div>
 
         <div class="panel-foot">
@@ -496,7 +502,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=split-2"></script>
+  <script type="module" src="js/app.js?v=files-1"></script>
 </body>
 
 </html>
