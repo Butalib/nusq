@@ -82,7 +82,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Readex+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=soft-7" />
+  <link rel="stylesheet" href="css/main.css?v=split-2" />
 
   <script type="application/ld+json" id="seo-jsonld">
   {
@@ -244,6 +244,21 @@
         <textarea id="inputText" class="editor" spellcheck="false" data-i18n-placeholder="inputPlaceholder"
           placeholder="الصق هنا نص أو أي نص مختلط عربي/إنجليزي…"></textarea>
       </section>
+
+      <div
+        class="workspace-splitter"
+        id="workspaceSplitter"
+        role="separator"
+        aria-orientation="vertical"
+        aria-valuemin="22"
+        aria-valuemax="78"
+        aria-valuenow="50"
+        tabindex="0"
+        data-i18n-aria="resizePanels"
+        data-i18n-title="resizePanelsTitle"
+        aria-label="تغيير عرض اللوحتين"
+        title="اسحب يمين أو شمال لتغيير العرض. نقرة مزدوجة ترجع للنصف."
+      ></div>
 
       <section class="panel panel-output" aria-labelledby="outputTitle">
         <div class="panel-head">
@@ -481,7 +496,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=soft-8"></script>
+  <script type="module" src="js/app.js?v=split-2"></script>
 </body>
 
 </html>

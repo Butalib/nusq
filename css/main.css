@@ -337,16 +337,81 @@ textarea {
 }
 
 .workspace {
+  --split-a: 1fr;
+  --split-b: 1fr;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: minmax(0, var(--split-a)) auto minmax(0, var(--split-b));
+  gap: 0;
   min-height: 28rem;
   animation: rise 0.65s var(--ease) 0.1s both;
+}
+
+.workspace-splitter {
+  position: relative;
+  width: 1.05rem;
+  margin-inline: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  align-self: stretch;
+}
+
+.workspace-splitter::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.65rem;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.workspace-splitter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2.75rem;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(circle, var(--ink-soft) 1.4px, transparent 1.6px) center / 100% 7px repeat-y,
+    var(--panel);
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.workspace-splitter:hover::after,
+.workspace-splitter:focus-visible::after,
+.workspace-splitter.is-dragging::after {
+  border-color: var(--accent);
+  background:
+    radial-gradient(circle, var(--accent) 1.4px, transparent 1.6px) center / 100% 7px repeat-y,
+    var(--accent-soft);
+}
+
+.workspace-splitter:focus-visible {
+  outline: none;
+}
+
+.workspace-splitter:focus-visible::after {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+body.is-resizing-split,
+body.is-resizing-split * {
+  cursor: col-resize !important;
+  user-select: none !important;
 }
 
 .panel {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -1125,6 +1190,11 @@ html[data-theme="dark"] .back-top {
 
   .workspace {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .workspace-splitter {
+    display: none;
   }
 
   .editor,

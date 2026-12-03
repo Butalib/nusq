@@ -44,6 +44,8 @@ const $ = (id) => document.getElementById(id);
     statDetected: $('statDetected'),
     statChars: $('statChars'),
     outputDirBadge: $('outputDirBadge'),
+    workspace: $('workspace'),
+    splitter: $('workspaceSplitter'),
   };
 
   const EXPORT_FORMATS = new Set(['md', 'txt', 'pdf', 'docx']);
@@ -56,6 +58,7 @@ const $ = (id) => document.getElementById(id);
     theme: 'system',
     previewDirty: false,
     exportFormat: 'md',
+    split: 0.5,
   };
 
   const STORAGE_KEY = 'nusq-direction-tool-v2';
@@ -494,6 +497,7 @@ const $ = (id) => document.getElementById(id);
         locale: state.locale,
         theme: state.theme,
         exportFormat: state.exportFormat,
+        split: state.split,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
@@ -539,12 +543,112 @@ const $ = (id) => document.getElementById(id);
       if (data.locale === 'en' || data.locale === 'ar') state.locale = data.locale;
       if (THEME_VALUES.has(data.theme)) state.theme = data.theme;
       if (EXPORT_FORMATS.has(data.exportFormat)) state.exportFormat = data.exportFormat;
+      if (typeof data.split === 'number') state.split = clampSplit(data.split);
     } catch {
       /* ignore */
     }
 
     const queryLocale = localeFromQuery();
     if (queryLocale) state.locale = queryLocale;
+  }
+
+  const SPLIT_MIN = 0.22;
+  const SPLIT_MAX = 0.78;
+  const SPLIT_DEFAULT = 0.5;
+
+  function clampSplit(value) {
+    if (typeof value !== 'number' || Number.isNaN(value)) return SPLIT_DEFAULT;
+    return Math.min(SPLIT_MAX, Math.max(SPLIT_MIN, value));
+  }
+
+  function workspaceIsRtl() {
+    return getComputedStyle(els.workspace).direction === 'rtl';
+  }
+
+  function panelsAreStacked() {
+    return getComputedStyle(els.splitter).display === 'none';
+  }
+
+  function splitFromClientX(clientX) {
+    const rect = els.workspace.getBoundingClientRect();
+    const grip = els.splitter.getBoundingClientRect();
+    const track = rect.width - grip.width;
+    if (track <= 0) return state.split;
+    const fromStart = workspaceIsRtl() ? rect.right - clientX : clientX - rect.left;
+    return clampSplit((fromStart - grip.width / 2) / track);
+  }
+
+  function applySplit(ratio) {
+    const split = clampSplit(ratio);
+    state.split = split;
+    els.workspace.style.setProperty('--split-a', `${split}fr`);
+    els.workspace.style.setProperty('--split-b', `${1 - split}fr`);
+    els.splitter?.setAttribute('aria-valuenow', String(Math.round(split * 100)));
+  }
+
+  function resetSplit() {
+    applySplit(SPLIT_DEFAULT);
+    persist();
+  }
+
+  function splitAfterKey(key, step) {
+    if (key === 'Home') return SPLIT_MIN;
+    if (key === 'End') return SPLIT_MAX;
+    const growsStart = workspaceIsRtl() ? key === 'ArrowLeft' : key === 'ArrowRight';
+    return state.split + (growsStart ? step : -step);
+  }
+
+  function onSplitterKey(event) {
+    if (panelsAreStacked()) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      resetSplit();
+      return;
+    }
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    applySplit(splitAfterKey(event.key, event.shiftKey ? 0.08 : 0.03));
+    persist();
+  }
+
+  function beginSplitDrag(event) {
+    if (event.button !== 0 || panelsAreStacked()) return;
+    els.splitter.classList.add('is-dragging');
+    document.body.classList.add('is-resizing-split');
+    applySplit(splitFromClientX(event.clientX));
+    try {
+      els.splitter.setPointerCapture(event.pointerId);
+    } catch {
+      /* pointer already released */
+    }
+    event.preventDefault();
+  }
+
+  function moveSplitDrag(event) {
+    if (!els.splitter.classList.contains('is-dragging')) return;
+    applySplit(splitFromClientX(event.clientX));
+  }
+
+  function endSplitDrag(event) {
+    if (!els.splitter.classList.contains('is-dragging')) return;
+    els.splitter.classList.remove('is-dragging');
+    document.body.classList.remove('is-resizing-split');
+    if (els.splitter.hasPointerCapture(event.pointerId)) {
+      els.splitter.releasePointerCapture(event.pointerId);
+    }
+    persist();
+  }
+
+  function bindWorkspaceSplitter() {
+    const splitter = els.splitter;
+    if (!splitter || !els.workspace) return;
+    applySplit(state.split);
+    splitter.addEventListener('pointerdown', beginSplitDrag);
+    splitter.addEventListener('pointermove', moveSplitDrag);
+    splitter.addEventListener('pointerup', endSplitDrag);
+    splitter.addEventListener('pointercancel', endSplitDrag);
+    splitter.addEventListener('dblclick', resetSplit);
+    splitter.addEventListener('keydown', onSplitterKey);
   }
 
   function bindSegmented(group, onChange) {
@@ -613,6 +717,7 @@ const $ = (id) => document.getElementById(id);
     els.btnTheme?.addEventListener('click', toggleTheme);
     bindEditablePreview();
     bindBackTop();
+    bindWorkspaceSplitter();
 
     const yearEl = $('footerYear');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
